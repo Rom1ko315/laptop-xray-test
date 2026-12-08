@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laptop-xray-test</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050a12'/%3E%3Crect x='6' y='9' width='20' height='14' rx='2' fill='none' stroke='%235fe3ff' stroke-width='2'/%3E%3Cpath d='M6 15h20' stroke='%235fe3ff' stroke-width='2' opacity='.6'/%3E%3C/svg%3E">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center;
+    background: radial-gradient(1200px 700px at 50% -10%, #11233a, #050a12 60%); color: #e4f0ff;
+    font: 15px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  .pick { text-align: center; padding: 28px; }
+  .logo { width: 72px; height: 72px; margin: 0 auto 10px; }
+  h1 { font-size: 30px; letter-spacing: -.01em; margin: 6px 0 2px; }
+  p { color: #8ea6c4; margin: 0 0 22px; }
+  .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  a.lang { display: block; min-width: 180px; padding: 16px 22px; border-radius: 12px;
+    border: 1.5px solid #26415f; background: #0a1a2c; color: #e4f0ff; text-decoration: none;
+    font-size: 17px; font-weight: 600; transition: border-color .15s, background .15s; }
+  a.lang:hover { border-color: #5fe3ff; background: #0f2338; }
+  a.lang small { display: block; font-weight: 400; font-size: 12.5px; color: #8ea6c4; margin-top: 3px; }
+</style>
+</head>
+<body>
+<div class="pick">
+  <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+    <rect x="1" y="1" width="38" height="38" rx="10" fill="#0a1a2c" stroke="#26415f"/>
+    <rect x="8" y="11" width="24" height="15" rx="2" fill="none" stroke="#5fe3ff" stroke-width="2"/>
+    <path d="M5 29h30" stroke="#5fe3ff" stroke-width="2" stroke-linecap="round"/>
+    <path d="M8 18h24" stroke="#5fe3ff" stroke-width="1.5" opacity=".55"/>
+  </svg>
+  <h1>Laptop-xray-test</h1>
+  <p>Choose language · Выберите язык</p>
+  <div class="btns">
+    <a class="lang" href="en/" data-l="en">English<small>laptop inspection</small></a>
+    <a class="lang" href="ru/" data-l="ru">Русский<small>проверка ноутбука</small></a>
+  </div>
+</div>
+<script>
+  (function () {
+    var saved = localStorage.getItem('lxt-lang');
+    if (saved === 'en' || saved === 'ru') { location.replace(saved + '/'); return; }
+    document.querySelectorAll('[data-l]').forEach(function (a) {
+      a.addEventListener('click', function () { localStorage.setItem('lxt-lang', a.dataset.l); });
+    });
+  })();
+</script>
+</body>
+</html>

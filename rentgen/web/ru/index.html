@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Рентген</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050a12'/%3E%3Crect x='6' y='9' width='20' height='14' rx='2' fill='none' stroke='%235fe3ff' stroke-width='2'/%3E%3Cpath d='M6 15h20' stroke='%235fe3ff' stroke-width='2' opacity='.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../shared/style.css">
+</head>
+<body>
+
+<div id="app">
+  <aside id="side">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="10" fill="#0a1a2c" stroke="#26415f"/>
+        <rect x="8" y="11" width="24" height="15" rx="2" fill="none" stroke="#5fe3ff" stroke-width="2"/>
+        <path d="M5 29h30" stroke="#5fe3ff" stroke-width="2" stroke-linecap="round"/>
+        <path d="M8 18h24" stroke="#5fe3ff" stroke-width="1.5" opacity=".55"><animate attributeName="d" values="M8 13h24;M8 24h24;M8 13h24" dur="2.6s" repeatCount="indefinite"/></path>
+      </svg>
+      <div><b>РЕНТГЕН</b><small>проверка ноутбука</small></div>
+    </div>
+    <nav id="steps"></nav>
+    <div class="side-foot" id="sideFoot"></div>
+    <div class="side-lang">Язык: <a href="../en/" onclick="localStorage.setItem('lxt-lang','en')">EN</a> · <a class="on" href="../ru/" onclick="localStorage.setItem('lxt-lang','ru')">RU</a></div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<div class="scan" id="scan">
+  <div class="scan-title">просвечиваю ноутбук</div>
+  <svg class="board" viewBox="0 0 900 520" aria-hidden="true">
+    <defs>
+      <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#5fe3ff" stop-opacity="0"/>
+        <stop offset=".5" stop-color="#5fe3ff" stop-opacity=".22"/>
+        <stop offset="1" stop-color="#5fe3ff" stop-opacity="0"/>
+      </linearGradient>
+      <clipPath id="clipChassis"><rect x="30" y="20" width="840" height="480" rx="30"/></clipPath>
+    </defs>
+    <rect class="chassis" id="c-system" x="30" y="20" width="840" height="480" rx="30"/>
+    <!-- дорожки -->
+    <g class="trace">
+      <path d="M270 87h60v40h50"/><path d="M270 131h80v20h30"/><path d="M280 200h70v-30h30"/>
+      <path d="M440 190v40"/><path d="M500 130h40"/><path d="M400 260h40"/><path d="M560 265h40"/>
+      <path d="M660 265h40"/><path d="M590 180v60"/><path d="M120 330v-60h200"/><path d="M780 330v-40"/>
+      <path d="M335 230v-30"/><path d="M360 230v-60h20"/>
+    </g>
+    <!-- тепловая трубка -->
+    <path d="M440 128 H590 Q640 128 690 140" fill="none" stroke="#2a4d6e" stroke-width="10" stroke-linecap="round" opacity=".6"/>
+
+    <g id="c-memory">
+      <rect class="c" x="70" y="66" width="200" height="38" rx="4"/>
+      <rect class="c" x="70" y="112" width="200" height="38" rx="4"/>
+      <g class="detail"><path d="M82 74h22v22h-22zM112 74h22v22h-22zM142 74h22v22h-22zM172 74h22v22h-22zM202 74h22v22h-22zM232 74h22v22h-22z"/>
+      <path d="M82 120h22v22h-22zM112 120h22v22h-22zM142 120h22v22h-22zM172 120h22v22h-22zM202 120h22v22h-22zM232 120h22v22h-22z"/></g>
+    </g>
+    <text class="lbl" id="l-memory" x="70" y="56">ПАМЯТЬ</text>
+    <text class="val" id="v-memory" x="140" y="56"></text>
+
+    <g id="c-disks">
+      <rect class="c" x="70" y="186" width="210" height="44" rx="4"/>
+      <g class="detail"><path d="M84 196h40v24h-40zM134 196h56v24h-56zM200 200h28v16h-28z"/><path d="M262 192v32M270 192v32"/></g>
+    </g>
+    <text class="lbl" id="l-disks" x="70" y="176">НАКОПИТЕЛЬ</text>
+    <text class="val" id="v-disks" x="70" y="250"></text>
+
+    <g id="c-cpu">
+      <rect class="c" x="380" y="68" width="120" height="120" rx="10"/>
+      <g class="detail"><rect x="410" y="98" width="60" height="60" rx="4"/><path d="M380 90h-8M380 110h-8M380 130h-8M380 150h-8M380 170h-8M500 90h8M500 110h8M500 150h8M500 170h8M400 68v-8M420 68v-8M440 68v-8M460 68v-8M480 68v-8"/></g>
+    </g>
+    <text class="lbl" id="l-cpu" x="380" y="46">ПРОЦЕССОР</text>
+    <text class="val" id="v-cpu" x="380" y="210"></text>
+
+    <g id="c-display">
+      <rect class="c" x="540" y="78" width="100" height="100" rx="8"/>
+      <g class="detail"><rect x="562" y="100" width="56" height="56" rx="3"/><path d="M552 88h12M552 168h12M616 88h12M616 168h12"/></g>
+    </g>
+    <text class="lbl" id="l-display" x="540" y="66">ВИДЕО</text>
+    <text class="val" id="v-display" x="540" y="198"></text>
+
+    <g id="c-fan">
+      <circle class="c" cx="770" cy="135" r="78"/>
+      <g class="fan-rotor detail" id="fanRotor">
+        <circle cx="770" cy="135" r="16"/>
+        <path d="M770 119 C790 85 820 95 830 110 M786 135 C820 150 815 180 800 190 M770 151 C750 185 720 175 710 160 M754 135 C720 120 725 90 740 80"/>
+      </g>
+    </g>
+    <text class="lbl" id="l-fan" x="720" y="44">ОХЛАЖДЕНИЕ</text>
+
+    <g id="c-network">
+      <rect class="c" x="300" y="236" width="90" height="62" rx="6"/>
+      <g class="detail"><path d="M312 250h30v34h-30zM352 252h26M352 262h26M352 272h26"/></g>
+    </g>
+    <path d="M330 236 C330 120 300 60 250 30 M360 236 C380 120 420 40 470 30" fill="none" stroke="#1f4466" stroke-dasharray="3 5"/>
+    <text class="lbl" id="l-network" x="300" y="318">СЕТЬ</text>
+    <text class="val" id="v-network" x="300" y="336"></text>
+
+    <g id="c-devices">
+      <rect class="c" x="420" y="236" width="140" height="62" rx="6"/>
+      <g class="detail"><path d="M436 250h34v34h-34zM480 250h16v14h-16zM502 250h16v14h-16zM524 250h22v34h-22zM480 270h38v14h-38z"/></g>
+    </g>
+    <text class="lbl" id="l-devices" x="420" y="318">УСТРОЙСТВА</text>
+
+    <g id="c-security">
+      <rect class="c" x="590" y="236" width="76" height="62" rx="6"/>
+      <g class="detail"><rect x="608" y="250" width="40" height="34" rx="3"/><path d="M618 262h20M618 272h14"/></g>
+    </g>
+    <text class="lbl" id="l-security" x="590" y="318">BIOS·TPM</text>
+
+    <g id="c-os">
+      <rect class="c" x="696" y="236" width="140" height="62" rx="6"/>
+      <g class="detail"><path d="M716 252h14v14h-14zM734 252h14v14h-14zM716 270h14v14h-14zM734 270h14v14h-14z"/><path d="M760 258h60M760 270h46M760 282h52"/></g>
+    </g>
+    <text class="lbl" id="l-os" x="696" y="318">WINDOWS</text>
+
+    <g id="c-battery">
+      <rect class="c" x="70" y="350" width="760" height="124" rx="14"/>
+      <g class="detail"><path d="M222 362v100M374 362v100M526 362v100M678 362v100"/><rect x="420" y="342" width="60" height="10" rx="3"/></g>
+    </g>
+    <text class="lbl" id="l-battery" x="96" y="418">БАТАРЕЯ</text>
+    <text class="val" id="v-battery" x="96" y="440"></text>
+
+    <g clip-path="url(#clipChassis)"><rect class="beam" x="30" y="-40" width="840" height="120"/></g>
+  </svg>
+  <div class="stage" id="scanStage">Запускаю</div>
+</div>
+
+<script src="../shared/pci-gpu.js"></script>
+<script src="hw.js"></script>
+<script src="../shared/qr.js"></script>
+<script src="kbd.js"></script>
+<script src="tests.js"></script>
+<script src="more.js"></script>
+<script src="passport.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

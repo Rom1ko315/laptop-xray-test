@@ -1,0 +1,17 @@
+# Inspection output (generated at runtime, may contain serial numbers)
+reports/
+отчёты/
+*.probe
+
+# TestMem5 binaries — third-party, no redistribution license (see tm5/README.md)
+tm5/TM5.exe
+tm5/bin/MT0.dll
+tm5/bin/*.cfg
+tm5/bin/Cfg.link
+tm5/bin/Log.txt
+
+# OS / editor noise
+Thumbs.db
+desktop.ini
+.DS_Store
+*.swp
