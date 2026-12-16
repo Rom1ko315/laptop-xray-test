@@ -13,6 +13,12 @@ printable report with a QR code. No installation, works fully offline.
 >
 > Unzip it onto a flash drive and run `START.cmd`.
 
+![Summary screen: hardware and auto-detected surprises](docs/screenshots/summary-en.png)
+
+<p align="center"><img src="docs/screenshots/report-en.png" alt="A4 report sheet with a QR code" width="480"></p>
+
+<sub>Screenshots are from a real run; serial numbers are replaced with demo values.</sub>
+
 > Built by **Claude** (Anthropic) in response to a single prompt; the owner then
 > made just two small edits. This English build and the bilingual packaging were
 > produced by Claude as well.
@@ -208,6 +214,12 @@ See [`THIRD-PARTY.md`](THIRD-PARTY.md) for details.
 > ⬇️ **Скачать (zip, без установки) → [последний релиз »](https://github.com/Rom1ko315/laptop-xray-test/releases/latest)**
 >
 > Распакуйте на флешку и запустите `СТАРТ.cmd`.
+
+![Экран сводки: железо и найденные сюрпризы](docs/screenshots/summary-ru.png)
+
+<p align="center"><img src="docs/screenshots/report-ru.png" alt="Паспорт ноутбука A4 с QR-кодом" width="480"></p>
+
+<sub>Скриншоты сняты с настоящего запуска; серийные номера заменены демонстрационными.</sub>
 
 > Проект сделан **Claude** (Anthropic) по одному промту; владелец затем внёс
 > всего две небольшие правки. Английская сборка и двуязычная упаковка тоже
